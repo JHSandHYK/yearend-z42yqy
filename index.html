@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.7 var(--body);-webkit-text-size-adjust:100%;overflow-x:clip;
-  background:radial-gradient(#0000000a 1px,transparent 1.5px) 0 0/18px 18px,var(--desk)}
+  background:#e6e3dd}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 a{color:inherit}
@@ -135,7 +135,7 @@ textarea{width:100%;min-height:240px;resize:vertical;border:1px solid #cdc6b7;bo
 
 /* ===== 통장 ===== */
 .bookwrap{width:100%;overflow-x:auto;padding:8px 2px 14px}
-.book{min-width:660px;max-width:760px;margin:0 auto;display:grid;gap:18px}
+.book{width:680px;max-width:none;margin:0 auto;display:grid;gap:18px}
 .cover{background:linear-gradient(160deg,#2f5f9a,#1f416f);color:#f3f6fb;border-radius:10px 10px 6px 6px;padding:20px 24px 18px;box-shadow:0 12px 22px -14px #000a;position:relative;overflow:hidden}
 .cover::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:24px solid #ffffff14}
 .cover .bank{font:800 22px/1.3 var(--serif);letter-spacing:.08em}
@@ -163,6 +163,97 @@ table.ledger tr.blank td{color:transparent}
 .stamp-paid{position:absolute;right:26px;bottom:18px;transform:rotate(-12deg);border:3px solid #c93a3acc;color:#c93a3acc;font:800 15px/1.2 var(--serif);padding:4px 10px;border-radius:6px;text-align:center;mix-blend-mode:multiply}
 .stamp-paid small{display:block;font:11px var(--mono)}
 
+/* ===== 포스기 ===== */
+.pos{width:calc(100% - 24px);max-width:820px;margin:calc(14px + env(safe-area-inset-top,0)) auto 4px;padding:14px 14px 12px;border-radius:22px;background:linear-gradient(#f7f6f3,#e2dfd8);box-shadow:inset 0 2px 0 #fff,0 1px 0 #c6c1b8,0 18px 30px -22px #0009}
+.lcd{position:relative;overflow:hidden;background:#14201b;border-radius:12px;padding:12px 16px 11px;color:#9df5c2;font-family:var(--mono);text-shadow:0 0 6px #6dffa955;box-shadow:inset 0 0 0 3px #0b120f,inset 0 6px 14px #000a;text-align:left}
+.lcd::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000022 2px 3px)}
+.l1{display:flex;align-items:center;gap:10px}
+.l1 .id,.l1 .clock{flex:none;font-size:12px;opacity:.75}
+.l1 h1{flex:1;margin:0;text-align:center;font:700 clamp(19px,5.4vw,30px)/1.25 var(--mono);letter-spacing:.06em;color:#c9ffe0}
+.l2{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:6px;font-size:12px;opacity:.85}
+.open{white-space:nowrap}
+.open i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7dffb2;margin-right:6px;vertical-align:1px;animation:blink 1.6s steps(2) infinite}
+nav.tabs.keys{padding:12px 0 2px;gap:8px;flex-wrap:nowrap}
+nav.tabs.keys a{flex:1;max-width:180px;justify-content:center;font:700 15px var(--body);color:var(--ink);background:#fcfbf9;border:1px solid #cfcac1;border-bottom:4px solid #b6b0a4;border-radius:10px;min-height:48px;padding:6px 10px;transition:transform .08s}
+nav.tabs.keys a[aria-current="page"]{background:var(--green);color:#fff;border-color:#174a3c;border-bottom:2px solid #0f3329;transform:translateY(2px)}
+nav.tabs.keys a:active{transform:translateY(2px)}
+.counter .counter-top{background:#2b3135}
+.counter .plate{background:#14201b;color:#9df5c2;font:700 13px var(--mono);letter-spacing:.04em}
+/* ===== 간판 · 창구 ===== */
+header.top{padding:env(safe-area-inset-top,0) 0 4px;text-align:center}
+.awning{height:38px;position:relative;background:repeating-linear-gradient(90deg,var(--green) 0 36px,#f7f2e7 36px 72px);box-shadow:0 4px 8px -6px #0006}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 18px 0,var(--green) 13px,transparent 14px) 0 0/72px 14px repeat-x,radial-gradient(circle at 54px 0,#f7f2e7 13px,transparent 14px) 0 0/72px 14px repeat-x}
+.sign{display:inline-flex;align-items:center;gap:14px;margin:26px 16px 0;padding:12px 22px 12px 16px;background:var(--paper);border:3px solid var(--green);border-radius:12px;box-shadow:0 3px 0 #1f5d4c2e,0 14px 24px -18px #0008;text-align:left;max-width:calc(100% - 32px)}
+.sign .seal{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--green);color:var(--green);display:grid;place-items:center;font:800 15px/1 var(--serif);transform:rotate(-12deg)}
+.sign h1{margin:0;font:800 clamp(22px,6vw,32px)/1.2 var(--serif);letter-spacing:.02em}
+.sign p{margin:3px 0 0;color:var(--mute);font-size:13px;line-height:1.5}
+.counter{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #cdc6b7,0 16px 30px -20px #0008}
+.counter-top{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(180deg,#2f7a63,#1f5d4c);color:#fff}
+.plate{font:800 15px var(--serif);background:#fffefa;color:var(--green);padding:3px 12px;border-radius:6px}
+.wait{font:12px var(--mono);opacity:.9}
+.step{padding:16px 18px 18px;border-top:1.5px dashed var(--line);display:grid;gap:10px}
+.counter-top + .step{border-top:0}
+.step h3{margin:0;display:flex;align-items:center;gap:10px;font:800 17px/1.35 var(--serif)}
+.step .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 14px var(--mono)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choice{appearance:none;cursor:pointer;text-align:left;border:1.5px solid #d6cfbf;background:#faf7f0;border-radius:10px;padding:10px 12px;display:grid;gap:2px;min-height:56px}
+.choice b{font:700 15px var(--body)}
+.choice small{color:var(--mute);font-size:12.5px;line-height:1.45}
+.choice[aria-pressed="true"]{border-color:var(--green);background:#eef6f2;box-shadow:inset 0 0 0 1px var(--green)}
+.choice[aria-pressed="true"] b::before{content:"✓ ";color:var(--green)}
+.choice:focus-visible,.mini button:focus-visible{outline:3px solid #e6b54a;outline-offset:2px}
+.hint{margin:0;color:var(--mute);font-size:14px}
+.hint.small{font-size:12.5px;line-height:1.65}
+.hint code{font:12px var(--mono);background:#f1ede4;padding:1px 4px;border-radius:4px}
+.mini{display:inline-flex;gap:2px;background:#efebe2;border-radius:8px;padding:3px;flex-wrap:wrap}
+.mini button{appearance:none;border:0;cursor:pointer;padding:5px 10px;border-radius:6px;background:transparent;color:var(--mute);font-size:12.5px;min-height:32px}
+.mini button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 1px 0 #cdc6b7}
+.btn.big{font-size:16px;padding:10px 20px;min-height:46px}
+.step textarea{min-height:200px}
+.step .st{margin:-4px 0 0}
+
+/* ===== 기억만 ===== */
+.letter{position:relative;background:#fffaf2;border-radius:6px;padding:30px clamp(20px,5vw,42px) 26px;display:grid;gap:12px;box-shadow:0 1px 0 #d8cfbd,0 16px 28px -18px #0008;
+  background-image:linear-gradient(90deg,transparent 14px,#e7b7b7 14px 15.5px,transparent 15.5px)}
+.letter::after{content:"";position:absolute;right:22px;top:-8px;width:34px;height:52px;background:linear-gradient(#c94a5a,#a8323f);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.letter .lt-k{font:34px/1 var(--hand);color:var(--pink)}
+.letter h2{margin:0;font:800 20px/1.4 var(--serif)}
+.letter p{margin:0}
+.letter .small{font-size:13px;color:var(--mute)}
+
+/* ===== 출력 ===== */
+.printer{width:min(436px,100%);height:62px;border-radius:16px 16px 8px 8px;background:linear-gradient(#4a5056,#2a2e33);position:relative;z-index:2;box-shadow:0 10px 18px -10px #000a}
+.printer::after{content:"";position:absolute;left:6%;right:6%;bottom:9px;height:7px;border-radius:4px;background:#111;box-shadow:inset 0 2px 3px #000}
+.printer .led{position:absolute;left:18px;top:14px;width:8px;height:8px;border-radius:50%;background:#58d68d;box-shadow:0 0 8px #58d68d}
+.is-printing .printer .led{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.printer .brand{position:absolute;right:18px;top:11px;font:10px var(--mono);letter-spacing:.2em;color:#b9c0c6}
+.feed{width:min(400px,100%);overflow:hidden;position:relative;margin-top:-16px;padding-bottom:14px}
+.feed .receipt{margin:0}
+.feed .receipt::before{display:none}
+.phead{display:none}
+.feed.printing .phead{display:block;position:absolute;left:0;right:0;bottom:14px;height:26px;z-index:2;background:linear-gradient(#fdfdfb00,#fdfdfb 85%);border-bottom:2px solid #2f7a6366}
+.stage .memo{transition:opacity .9s ease,transform .9s ease}
+.stage .memo:not(.on){opacity:0;transform:rotate(-.8deg) translateY(12px)}
+.flap.wiggle{animation:wig 1.2s ease-in-out 2}
+@keyframes wig{0%,100%{transform:none}20%{transform:rotate(-1.5deg)}40%{transform:rotate(1.5deg)}60%{transform:rotate(-1deg)}80%{transform:rotate(.6deg)}}
+.book .cover{transition:opacity .9s ease,transform .9s ease}
+.book.printing .cover:not(.on){opacity:0;transform:translateX(-40px)}
+.book.printing .page:not(.on){visibility:hidden}
+.book.printing tr.tx:not(.on) td{opacity:0}
+.book.printing tr.tx.on td{animation:ink .45s steps(4) both}
+@keyframes ink{from{opacity:0;filter:blur(1.6px)}to{opacity:1;filter:none}}
+.book.printing .pen:not(.on){clip-path:inset(0 100% 0 0)}
+.book.printing .pen.on{animation:write 1.9s cubic-bezier(.4,.1,.5,1) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.book.printing .stamp-paid:not(.on){opacity:0}
+.book.printing .stamp-paid.on{animation:thump .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes thump{from{transform:rotate(-12deg) scale(2.3);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.book .memo{transition:opacity .9s ease}
+.book.printing .memo:not(.on){opacity:0}
+.capturing .no-cap{display:none!important}
+.capturing .feed{margin-top:0}
+.capturing .stage .memo{opacity:1!important;transform:rotate(-.8deg)!important}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .foot{text-align:center;color:var(--mute);font-size:12px}
 
@@ -181,14 +272,18 @@ table.ledger tr.blank td{color:transparent}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><span class="seal" aria-hidden="true">정산</span><h1>둘만의 연말정산</h1></div>
-  <p>영수증도, 통장 정리도 해 드려요 · 통장 창구</p>
+  <div class="pos">
+    <div class="lcd">
+      <div class="l1"><span class="id">▮ POS 01</span><h1>둘만의 연말정산</h1><span class="clock" id="clock">--:--</span></div>
+      <div class="l2"><span>영수증 발행 · 통장 정리 중</span><span class="open"><i></i>영업중</span></div>
+    </div>
+    <nav class="tabs keys" aria-label="메뉴">
+      <a href="#counter" data-tab="counter">창구</a>
+      <a href="#memory" data-tab="memory">기억만</a>
+      <a href="#shelf" data-tab="shelf">보관함</a>
+    </nav>
+  </div>
 </header>
-<nav class="tabs" aria-label="메뉴">
-  <a href="#menu" data-tab="home">양식함</a>
-  <a href="#new" data-tab="new">+ 정산하기</a>
-  <a href="#shelf" data-tab="shelf">보관함</a>
-</nav>
 <main class="wrap" id="view"></main>
 <div id="imgview" class="imgview" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -313,8 +408,8 @@ const TEMPLATE = {
 번호의 뜻:
 
 [항목]
-+ | 항목 | 10 | 한 줄 평
-- | 항목 | 5 | 한 줄 평
++ | 올해 고마웠던 일 | 10 | 한 줄 평
+- | 올해 서운했던 일 | 5 | 한 줄 평
 
 [내년 다짐]
 1.
@@ -494,36 +589,7 @@ const fmt = n => Number(n || 0).toLocaleString('ko-KR');
 const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const stamp = t => { const d = new Date(t || Date.now()); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
-/* ================= 양식함 ================= */
-function renderHome(){
-  const card = ([key, type, title, desc], i) => {
-    const me = /-me$/.test(key);
-    return `<section class="form${type === '통장' ? ' bk' : ''}" data-oocbox>
-      <div class="no">${type} · 양식 ${i + 1}</div>
-      <h3>${title}</h3>
-      <p>${desc}</p>
-      <div class="row">${me ? `<a class="btn go" href="#new-${key}">직접 쓰러 가기 →</a>` : `<button type="button" class="btn go" data-copy="${key}:new">OOC 복사</button><a class="btn" href="#new-${key}">정산하러 가기 →</a>`}</div>
-      ${me ? '' : `<details><summary>OOC 내용 보기</summary><pre class="ooc">${esc(oocFor(key, 'new'))}</pre></details>`}
-    </section>`;
-  };
-  $('#view').innerHTML = `
-    <section class="card">
-      <h2>정산은 이렇게 해요</h2>
-      <p class="lead">양식을 골라 OOC를 복사해 롤플에 붙여 넣고, 나온 ${BOOK ? '영수증이나 통장을' : '영수증을'} <b>+ 정산하기</b>에 붙여 넣으면 진짜처럼 펼쳐져요. 내가 직접 쓰는 양식은 여기서 쓰고, NPC가 받아 든 반응을 OOC로 가져갈 수 있어요.</p>
-    </section>
-    <div class="forms">${KINDS.map(card).join('')}
-      <section class="form wide" data-oocbox>
-        <div class="no">장면만</div>
-        <h3>둘만의 연말결산 에피소드</h3>
-        <p>${BOOK ? '영수증이나 통장' : '영수증'} 없이 장면만. 결산서를 주고받으며 진지하다가 웃기다가, 마지막엔 고백으로.</p>
-        <div class="row"><button type="button" class="btn alt" data-copy="ep">OOC 복사</button></div>
-        <details><summary>OOC 내용 보기</summary><pre class="ooc">${esc(EPISODE)}</pre></details>
-      </section>
-    </div>
-    <p class="foot">정산한 ${BOOK ? '영수증과 통장은' : '영수증은'} 이 브라우저에만 보관돼요. 다른 사람에게는 보이지 않아요.</p>`;
-}
-
-/* ================= 정산하기 ================= */
+/* ================= 창구 ================= */
 function statusOf(kind, text){
   if (!text.trim()) return ['', '아직 비어 있어요'];
   if (isBook(kind)){
@@ -535,63 +601,68 @@ function statusOf(kind, text){
   if (!d.rows.length) return ['bad', '항목을 못 찾았어요. [항목] 아래에 \'+ | 항목 | 수치 | 한 줄 평\' 줄이 있는지 봐 주세요'];
   return ['ok', `「${d.head['발급처'] || '영수증'}」 읽었어요 · 항목 ${d.rows.length}개 · 정산 ${d.plus - d.minus >= 0 ? '+' : '-'}${fmt(Math.abs(d.plus - d.minus))}${d.love.length ? ' · 고백 있음' : ''}`];
 }
-function renderNew(kind){
+const TYPES = [['rc', '영수증', '감열지 영수증 한 장. 맨 아래엔 접힌 칸'], ['bk', '통장', '한 해가 날짜순으로 찍힌 통장 한 권']];
+const WHOS = {
+  rc: [['npc', 'NPC가 써요', '한 해를 결산해서 건네요'], ['duo', '둘이 같이 써요', '번갈아 적고, 빨간 펜으로 반박해요'], ['me', '내가 직접 써요', '쓰고 나서 NPC의 반응을 받아 와요']],
+  bk: [['npc', 'NPC 명의 통장', 'NPC가 정리해서 건네요'], ['duo', '공동명의 통장', '누가 넣고 뺐는지까지 찍혀요'], ['me', '내가 정리해요', '정리하고 나서 NPC의 반응을 받아 와요']]
+};
+let printNext = null;
+function renderCounter(kindArg){
   const dr = load(DRAFT, {}) || {};
-  if (kind) dr.kind = kind;
-  if (!kindInfo(dr.kind)) dr.kind = 'rc-npc';
+  if (kindArg && kindInfo(kindArg)){ const [t, w] = kindArg.split('-'); dr.type = t; dr.who = w; }
+  if (!BOOK || !['rc', 'bk'].includes(dr.type)) dr.type = 'rc';
+  if (!['npc', 'duo', 'me'].includes(dr.who)) dr.who = 'npc';
   if (!['new', 'cont'].includes(dr.head)) dr.head = 'new';
   dr.raws = dr.raws || {};
   save(DRAFT, dr);
-  const k = dr.kind, me = /-me$/.test(k), raw = dr.raws[k] || '';
-  const info = kindInfo(k);
+  const t = dr.type, k = t + '-' + dr.who, me = dr.who === 'me', raw = dr.raws[k] || '', noun = t === 'bk' ? '통장' : '영수증';
+  let n = 0;
+  const step = (title, body) => `<div class="step"><h3><span class="num">${++n}</span>${title}</h3>${body}</div>`;
+  const choice = (attr, val, on, title, desc) => `<button type="button" class="choice" data-${attr}="${val}" aria-pressed="${on}"><b>${title}</b><small>${desc}</small></button>`;
   $('#view').innerHTML = `
-    <section class="card" data-oocbox>
-      <h2>+ 정산하기</h2>
-      <p class="lead">${me ? `여기에 직접 ${isBook(k) ? '통장을 정리하고' : '영수증을 쓰고'} <b>보관하기</b>를 누르세요. <b>반응 OOC 복사</b>를 누르면 내가 쓴 내용이 담긴 OOC가 복사돼요.` : `OOC를 복사해 롤플에 넣고, 나온 ${isBook(k) ? '통장을' : '영수증을'} 아래 칸에 붙여 넣은 뒤 <b>보관하기</b>를 누르세요.`} 쓰던 내용은 임시로 남아 있어서, 롤플 앱에 다녀와도 그대로예요.</p>
-      <span class="seglbl">양식</span>
-      <div class="seg" role="group" aria-label="양식">
-        ${KINDS.map(([key, type, title]) => `<button type="button" data-kind="${key}" aria-pressed="${key === k}">${BOOK ? type + ' · ' : ''}${title}</button>`).join('')}
-      </div>
-      <span class="seglbl">OOC 시작</span>
-      <div class="seg" role="group" aria-label="OOC 시작">
-        <button type="button" data-head="new" aria-pressed="${dr.head === 'new'}">새 에피소드로</button>
-        <button type="button" data-head="cont" aria-pressed="${dr.head === 'cont'}">지금 이야기에 이어서</button>
-      </div>
-      <div class="row" style="margin-top:12px">
-        ${me ? `<button type="button" class="btn go" id="meCopy">반응 OOC 복사</button><button type="button" class="btn" id="tpl">빈 양식 넣기</button>`
-             : `<button type="button" class="btn go" data-copy="${k}:${dr.head}">OOC 복사</button>`}
-      </div>
-      ${me ? '' : `<details style="margin-top:10px"><summary>OOC 내용 보기</summary><pre class="ooc">${esc(oocFor(k, dr.head))}</pre></details>`}
-      <label for="raw" style="display:block;margin:14px 0 4px;font-size:13px;color:var(--mute)">${me ? (isBook(k) ? '통장 정리하기' : '영수증 쓰기') : (isBook(k) ? '통장 붙여 넣기' : '영수증 붙여 넣기')}</label>
-      <textarea id="raw" spellcheck="false" placeholder="${isBook(k) ? '[통장]&#10;은행명: …' : '[연말정산 영수증]&#10;발급처: …'}">${esc(raw)}</textarea>
-      <p class="st" id="st"></p>
-      <div class="row" style="margin-top:10px">
-        <button type="button" class="btn go" id="file">보관하기</button>
-        <a class="btn" href="#slip-${isBook(k) ? 'samplebk' : 'sample'}">예시 보기</a>
-        <span style="flex:1"></span>
-        <button type="button" class="btn ghost" id="clear">비우기</button>
-      </div>
-      <ul class="tips">
-        ${me ? (isBook(k)
-          ? `<li>거래내역은 한 줄에 하나씩 <code>날짜 | 적요 | 찾으신금액 | 맡기신금액 | 거래점</code>. 금액은 두 칸 중 한 칸만 채워요.</li><li>잔액은 알아서 계산하고, 날짜순으로 줄 세워 찍어 드려요.</li>`
-          : `<li>항목은 한 줄에 하나씩 <code>+ 또는 - | 항목 | 수치 | 한 줄 평</code>. 합계는 알아서 계산해요.</li><li>위에서부터 쓴 순서 그대로 찍혀요.</li>`)
-          : `<li>결과 앞뒤에 롤플 문장이나 설명이 붙어 있어도 괜찮아요. ${isBook(k) ? '[통장], [거래내역]' : '[연말정산 영수증], [항목]'} 같은 칸만 찾아서 읽어요.</li><li>${isBook(k) ? '잔액은 AI가 아니라 여기서 계산하고, 날짜가 섞여 있어도 날짜순으로 다시 줄 세워요.' : '합계는 AI가 아니라 여기서 계산해요.'}</li>`}
-      </ul>
-    </section>`;
+    <section class="counter" data-oocbox>
+      <div class="counter-top"><span class="plate">${BOOK ? '영수증 · 통장' : '영수증'} 창구</span><span class="wait">대기 0명 · 바로 발행해 드려요</span></div>
+      ${BOOK ? step('무엇을 발행할까요', `<div class="choices">${TYPES.map(([v, ti, de]) => choice('type', v, v === t, ti, de)).join('')}</div>`) : ''}
+      ${step('누가 쓰나요', `<div class="choices">${WHOS[t].map(([v, ti, de]) => choice('who', v, v === dr.who, ti, de)).join('')}</div>`)}
+      ${me
+        ? step(`${noun} 양식 받기`, `<p class="hint">아래 칸에 직접 써요. 처음이면 빈 양식부터 넣어 보세요.</p><div class="row"><button type="button" class="btn alt" id="tpl">빈 양식 넣기</button>
+          <span class="mini" role="group" aria-label="반응 OOC 시작"><button type="button" data-head="new" aria-pressed="${dr.head === 'new'}">반응은 새 에피소드로</button><button type="button" data-head="cont" aria-pressed="${dr.head === 'cont'}">지금 이야기에 이어서</button></span></div>`)
+        : step('OOC 챙겨 가기', `<p class="hint">복사해서 롤플에 붙여 넣으면, AI가 ${noun}을 써 줘요.</p>
+          <div class="row"><button type="button" class="btn go" data-copy="${k}:${dr.head}">OOC 복사</button>
+            <span class="mini" role="group" aria-label="OOC 시작"><button type="button" data-head="new" aria-pressed="${dr.head === 'new'}">새 에피소드로</button><button type="button" data-head="cont" aria-pressed="${dr.head === 'cont'}">지금 이야기에 이어서</button></span></div>
+          <details><summary>OOC 내용 보기</summary><pre class="ooc">${esc(oocFor(k, dr.head))}</pre></details>`)}
+      ${step(me ? `쓰고 발행하기` : `받아 온 ${noun} 붙여 넣고 발행하기`, `
+        <textarea id="raw" spellcheck="false" aria-label="${noun}" placeholder="${t === 'bk' ? '[통장]&#10;은행명: …' : '[연말정산 영수증]&#10;발급처: …'}">${esc(raw)}</textarea>
+        <p class="st" id="st"></p>
+        <div class="row">
+          <button type="button" class="btn go big" id="file">${t === 'bk' ? '통장 정리하기' : '영수증 발행하기'}</button>
+          ${me ? `<button type="button" class="btn" id="meCopy">반응 OOC 복사</button>` : ''}
+          <a class="btn" href="#slip-${t === 'bk' ? 'samplebk' : 'sample'}">예시 보기</a>
+          <span style="flex:1"></span>
+          <button type="button" class="btn ghost" id="clear">비우기</button>
+        </div>
+        <p class="hint small">${me
+          ? (t === 'bk' ? '거래는 한 줄에 하나씩 <code>날짜 | 적요 | 찾으신금액 | 맡기신금액 | 거래점</code>. 잔액 계산과 날짜순 정렬은 여기서 해요. <b>반응 OOC 복사</b>를 누르면 내가 쓴 통장이 담긴 OOC가 복사돼요.' : '항목은 한 줄에 하나씩 <code>+ 또는 - | 항목 | 수치 | 한 줄 평</code>. 합계는 여기서 계산해요. <b>반응 OOC 복사</b>를 누르면 내가 쓴 영수증이 담긴 OOC가 복사돼요.')
+          : `앞뒤에 롤플 문장이 섞여 있어도 괜찮아요. ${t === 'bk' ? '잔액과 날짜순 정렬은 AI가 아니라 여기서 해요.' : '합계는 AI가 아니라 여기서 계산해요.'} 쓰던 내용은 롤플 앱에 다녀와도 남아 있어요.`}</p>`)}
+    </section>
+    <p class="foot">발행한 ${BOOK ? '영수증과 통장은' : '영수증은'} 이 브라우저의 보관함에만 남아요. 다른 사람에게는 보이지 않아요.</p>`;
   const ta = $('#raw');
   const paint = () => { const [c, m] = statusOf(k, ta.value); $('#st').className = 'st ' + c; $('#st').textContent = m; };
   paint();
   const keep = () => { const d2 = load(DRAFT, {}) || {}; d2.raws = d2.raws || {}; d2.raws[k] = ta.value; save(DRAFT, d2); };
   ta.addEventListener('input', () => { keep(); paint(); });
-  document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { const d2 = load(DRAFT, {}) || {}; d2.kind = b.dataset.kind; save(DRAFT, d2); history.replaceState(null, '', '#new'); renderNew(); });
-  document.querySelectorAll('[data-head]').forEach(b => b.onclick = () => { const d2 = load(DRAFT, {}) || {}; d2.head = b.dataset.head; save(DRAFT, d2); renderNew(); });
+  const setDr = (key, v) => { const d2 = load(DRAFT, {}) || {}; d2[key] = v; save(DRAFT, d2); if (location.hash !== '#counter') history.replaceState(null, '', '#counter'); renderCounter(); };
+  document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => setDr('type', b.dataset.type));
+  document.querySelectorAll('[data-who]').forEach(b => b.onclick = () => setDr('who', b.dataset.who));
+  document.querySelectorAll('[data-head]').forEach(b => b.onclick = () => setDr('head', b.dataset.head));
   if (me){
     $('#tpl').onclick = () => {
-      if (ta.value.trim() && !$('#tpl').dataset.armed){ $('#tpl').dataset.armed = '1'; $('#tpl').textContent = '쓰던 걸 지울까요?'; setTimeout(() => { const b = $('#tpl'); if (b){ delete b.dataset.armed; b.textContent = '빈 양식 넣기'; } }, 3000); return; }
-      ta.value = TEMPLATE[k]; keep(); paint(); ta.focus();
+      const b = $('#tpl');
+      if (ta.value.trim() && !b.dataset.armed){ b.dataset.armed = '1'; b.textContent = '쓰던 걸 지울까요?'; setTimeout(() => { if (b.isConnected){ delete b.dataset.armed; b.textContent = '빈 양식 넣기'; } }, 3000); return; }
+      ta.value = TEMPLATE[k]; keep(); paint(); ta.focus(); delete b.dataset.armed; b.textContent = '빈 양식 넣기';
     };
     $('#meCopy').onclick = e => {
-      if (statusOf(k, ta.value)[0] !== 'ok'){ toast(isBook(k) ? '먼저 통장을 정리해 주세요.' : '먼저 영수증을 써 주세요.'); return; }
+      if (statusOf(k, ta.value)[0] !== 'ok'){ toast(t === 'bk' ? '먼저 통장을 정리해 주세요.' : '먼저 영수증을 써 주세요.'); return; }
       copyWithFallback(e.currentTarget, meOOC(k, (load(DRAFT, {}) || {}).head || 'new', ta.value));
     };
   }
@@ -602,12 +673,26 @@ function renderNew(kind){
   };
   $('#file').onclick = () => {
     const raw2 = ta.value.trim();
-    if (statusOf(k, raw2)[0] !== 'ok'){ toast(isBook(k) ? '읽을 수 있는 통장이 없어요.' : '읽을 수 있는 영수증이 없어요.'); return; }
+    if (statusOf(k, raw2)[0] !== 'ok'){ toast(t === 'bk' ? '읽을 수 있는 통장이 없어요.' : '읽을 수 있는 영수증이 없어요.'); return; }
     const rec = { id:Date.now().toString(36), kind:k, raw:raw2, created:Date.now() };
     save(KEY, [rec, ...load(KEY, [])]);
     ta.value = ''; keep();
+    printNext = rec.id;
     location.hash = '#slip-' + rec.id;
   };
+}
+
+/* ================= 기억만 ================= */
+function renderMemory(){
+  $('#view').innerHTML = `
+    <section class="letter" data-oocbox>
+      <div class="lt-k">기억만</div>
+      <h2>기록 없이, 기억만 남기기</h2>
+      <p>${BOOK ? '영수증도 통장도' : '영수증도'} 없이, 두 사람이 한 해의 결산서를 주고받는 장면만 보고 싶을 때. 진지하게 시작해서 점점 웃기게 무너지다가, 마지막 항목은 고백이에요.</p>
+      <p class="small">발행할 건 없어요. OOC만 챙겨 가서 롤플에서 바로 보면 돼요.</p>
+      <div class="row"><button type="button" class="btn go" data-copy="ep">OOC 복사</button></div>
+      <details><summary>OOC 내용 보기</summary><pre class="ooc">${esc(EPISODE)}</pre></details>
+    </section>`;
 }
 
 /* ================= 보관함 ================= */
@@ -624,7 +709,7 @@ function renderShelf(){
   $('#view').innerHTML = `
     <section class="card"><h2>보관함</h2><p class="lead">이 브라우저에 보관해 둔 ${BOOK ? '영수증과 통장이에요.' : '영수증이에요.'}</p></section>
     <div class="shelf">${list.length ? list.map(line).join('')
-      : `<div class="card empty">아직 보관한 게 없어요.<br><a href="#new">+ 정산하기</a>에서 첫 ${BOOK ? '영수증이나 통장을' : '영수증을'} 넣거나, <a href="#slip-sample">예시 영수증</a>${BOOK ? `이나 <a href="#slip-samplebk">예시 통장</a>` : ''}을 열어 보세요.</div>`}</div>`;
+      : `<div class="card empty">아직 보관한 게 없어요.<br><a href="#counter">창구</a>에서 첫 ${BOOK ? '영수증이나 통장을' : '영수증을'} 넣거나, <a href="#slip-sample">예시 영수증</a>${BOOK ? `이나 <a href="#slip-samplebk">예시 통장</a>` : ''}을 열어 보세요.</div>`}</div>`;
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     if (b.dataset.armed){ save(KEY, load(KEY, []).filter(r => r.id !== b.dataset.del)); renderShelf(); toast('보관함에서 뺐어요.'); return; }
     b.dataset.armed = '1'; const old = b.textContent; b.textContent = '정말요?'; setTimeout(() => { if (b.isConnected){ delete b.dataset.armed; b.textContent = old; } }, 3000);
@@ -637,7 +722,7 @@ function barcode(seed){
   for (let i = 0; i < 46; i++){ h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; const w = 1 + (h % 3), g = 1 + ((h >>> 5) % 3); out.push(`<i style="width:${w}px"></i><b style="width:${g}px"></b>`); }
   return `<div class="barcode" aria-hidden="true">${out.join('')}</div>`;
 }
-function renderReceipt(rec){
+function renderReceipt(rec, print){
   const d = parseReceipt(rec.raw), net = d.plus - d.minus, unit = d.head['단위'] || '';
   const authors = names(d.head['작성자']);
   const pIdx = w => { if (!w) return 0; const i = authors.findIndex(a => a.includes(w) || w.includes(a)); return i > 0 ? 1 : 0; };
@@ -658,10 +743,13 @@ function renderReceipt(rec){
   const info = [['작성자', d.head['작성자']], ['받는 사람', d.head['받는사람']], ['귀속 연도', d.head['귀속연도']], ['발행 일시', stamp(rec.created)]].filter(x => x[1]);
   $('#view').innerHTML = `
     <div class="tools">
+      <button type="button" class="btn" id="reprint">다시 출력</button>
       <button type="button" class="btn" id="shot">이미지로 저장</button>
       <a class="btn" href="#shelf">보관함으로</a>
     </div>
     <div class="stage" id="board">
+      <div class="printer no-cap" aria-hidden="true"><span class="led"></span><span class="brand">RECEIPT · 연말정산</span></div>
+      <div class="feed${print ? ' printing' : ''}" id="feed"><div class="phead" aria-hidden="true"></div>
       <article class="receipt" id="paper">
         <div class="rc-c">
           <div class="rc-bank">${esc(d.head['발급처'] || '연말정산 창구')}</div>
@@ -683,18 +771,20 @@ function renderReceipt(rec){
         ${d.head['번호의뜻'] ? `<div class="rc-numnote">✎ ${esc(d.head['번호의뜻'])}</div>` : ''}
         ${love}
         <div class="rc-foot">이용해 주셔서 감사합니다<br>내년에도 잘 부탁드립니다</div>
-      </article>
-      ${d.scene.length ? `<div class="memo"><div class="k">${kindInfo(rec.kind)?.[0] === 'rc-duo' ? '다 쓰고 나서' : '건네는 순간'}</div>${d.scene.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+      </article></div>
+      ${d.scene.length ? `<div class="memo${print ? '' : ' on'}"><div class="k">${kindInfo(rec.kind)?.[0] === 'rc-duo' ? '다 쓰고 나서' : '건네는 순간'}</div>${d.scene.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
     </div>
     ${rec.sample ? `<p class="foot">예시 영수증이에요. 도현과 봄은 지어낸 인물이에요.</p>` : ''}`;
   const flap = $('#flap');
   if (flap) flap.onclick = () => { flap.hidden = true; $('#confess').hidden = false; };
   $('#shot').onclick = () => capture($('#board'), (d.head['발급처'] || '연말정산') + ' 영수증');
+  $('#reprint').onclick = () => renderSlip(rec.id, true);
+  if (print) printReceipt();
 }
 
 /* ================= 통장 보기 ================= */
 const PER = 12;
-function renderBook(rec){
+function renderBook(rec, print){
   const d = parseBook(rec.raw), duo = rec.kind === 'bk-duo' || d.rows.some(r => r.who);
   const owners = names(d.head['예금주']);
   const pIdx = w => { if (!w) return 0; const i = owners.findIndex(a => a.includes(w) || w.includes(a)); return i > 0 ? 1 : 0; };
@@ -707,9 +797,9 @@ function renderBook(rec){
   let lineNo = 0;
   const cols = `<colgroup><col class="c-no"><col class="c-d"><col class="c-s"><col class="c-o"><col class="c-i"><col class="c-b"><col>${duo ? '<col class="c-w">' : ''}</colgroup>`;
   const thead = `<thead><tr><th></th><th>거래일자</th><th>적요</th><th>찾으신금액</th><th>맡기신금액</th><th>잔액</th><th>거래점</th>${duo ? '<th>거래자</th>' : ''}</tr></thead>`;
-  const row = r => `<tr><td class="no">${++lineNo}</td><td>${esc(r.date)}</td><td>${esc(r.memo)}</td><td class="num out">${r.out ? fmt(r.out) : ''}</td><td class="num">${r.inn ? fmt(r.inn) : ''}</td><td class="num bal">${fmt(r.bal)}</td><td class="memo2">${esc(r.place)}</td>${duo ? `<td class="memo2">${esc(r.who)}</td>` : ''}</tr>`;
+  const row = r => `<tr class="tx"><td class="no">${++lineNo}</td><td>${esc(r.date)}</td><td>${esc(r.memo)}</td><td class="num out">${r.out ? fmt(r.out) : ''}</td><td class="num">${r.inn ? fmt(r.inn) : ''}</td><td class="num bal">${fmt(r.bal)}</td><td class="memo2">${esc(r.place)}</td>${duo ? `<td class="memo2">${esc(r.who)}</td>` : ''}</tr>`;
   const blank = () => `<tr class="blank"><td class="no">${++lineNo}</td><td></td><td></td><td></td><td></td><td></td><td></td>${duo ? '<td></td>' : ''}</tr>`;
-  const carry = (label, bal) => `<tr class="carry"><td class="no">${++lineNo}</td><td></td><td>${label}</td><td></td><td></td><td class="num bal">${fmt(bal)}</td><td></td>${duo ? '<td></td>' : ''}</tr>`;
+  const carry = (label, bal) => `<tr class="carry tx"><td class="no">${++lineNo}</td><td></td><td>${label}</td><td></td><td></td><td class="num bal">${fmt(bal)}</td><td></td>${duo ? '<td></td>' : ''}</tr>`;
   const html = pages.map((pg, pi) => {
     lineNo = 0;
     const last = pi === pages.length - 1;
@@ -729,10 +819,11 @@ function renderBook(rec){
   }).join('');
   $('#view').innerHTML = `
     <div class="tools">
+      <button type="button" class="btn" id="reprint">다시 출력</button>
       <button type="button" class="btn" id="shot">이미지로 저장</button>
       <a class="btn" href="#shelf">보관함으로</a>
     </div>
-    <div class="bookwrap"><div class="book" id="board">
+    <div class="bookwrap"><div class="book${print ? ' printing' : ''}" id="board">
       <section class="cover">
         <div class="bank">${esc(d.head['은행명'] || '은행')}</div>
         <div class="kind">${duo ? '공동명의 ' : ''}보통예금 통장</div>
@@ -760,13 +851,92 @@ function renderBook(rec){
       pen.style.top = want + 'px'; y = want + pen.offsetHeight;
     });
   }
+  fitBook();
   $('#shot').onclick = () => capture($('#board'), (d.head['은행명'] || '통장') + ' 통장');
+  $('#reprint').onclick = () => renderSlip(rec.id, true);
+  if (print) printBook();
 }
-function renderSlip(id){
+function renderSlip(id, print){
+  stopPrint();
   const rec = getRec(id);
+  if (print) scrollTo(0, 0);
   if (!rec){ $('#view').innerHTML = `<div class="card empty">이걸 찾을 수 없어요. <a href="#shelf">보관함</a>으로 돌아가요.</div>`; return; }
-  if (isBook(rec.kind)) renderBook(rec); else renderReceipt(rec);
+  if (isBook(rec.kind)) renderBook(rec, print); else renderReceipt(rec, print);
 }
+function fitBook(){
+  const wrap = document.querySelector('.bookwrap'), book = $('#board');
+  if (!wrap || !book || !book.classList.contains('book')) return;
+  book.style.zoom = '';
+  const avail = wrap.clientWidth - 4, need = 680;
+  if (avail < need) book.style.zoom = (avail / need).toFixed(3);
+}
+addEventListener('resize', () => { clearTimeout(fitBook.t); fitBook.t = setTimeout(fitBook, 150); });
+/* ================= 출력 애니메이션 ================= */
+const P = { timers:[], raf:0, anim:null, finish:null, follow:true };
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopPrint(){ P.timers.forEach(clearTimeout); P.timers = []; cancelAnimationFrame(P.raf); P.anim = null; P.finish = null; document.body.classList.remove('is-printing'); }
+const later = (ms, fn) => P.timers.push(setTimeout(fn, ms));
+function followTo(el, pad){
+  if (!P.follow || !el) return;
+  const r = el.getBoundingClientRect(), lim = innerHeight - (pad || 90);
+  if (r.bottom > lim) scrollBy({ top:r.bottom - lim, behavior:'smooth' });
+}
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { P.follow = false; }, { passive:true }));
+function printReceipt(){
+  const feed = $('#feed'); if (!feed) return;
+  const done = () => {
+    if (!P.finish) return;
+    P.finish = null; cancelAnimationFrame(P.raf);
+    if (P.anim){ try { P.anim.cancel(); } catch (e){} P.anim = null; }
+    feed.style.height = ''; feed.classList.remove('printing');
+    document.body.classList.remove('is-printing');
+    const paper = $('#paper'); if (paper && paper.animate && !calm()) paper.animate([{ transform:'translateY(0)' }, { transform:'translateY(7px)' }, { transform:'translateY(3px)' }], { duration:420, easing:'ease-out', fill:'forwards' });
+    later(700, () => { const f = $('#flap'); if (f) f.classList.add('wiggle'); const m = document.querySelector('.stage .memo'); if (m) m.classList.add('on'); });
+  };
+  if (calm() || !feed.animate){ feed.classList.remove('printing'); return; }
+  P.follow = true; P.finish = done;
+  document.body.classList.add('is-printing');
+  const H = feed.scrollHeight;
+  const dur = Math.max(5500, Math.min(10000, H * 6.5));
+  feed.classList.add('printing');
+  P.anim = feed.animate([{ height:'0px' }, { height:H + 'px' }], { duration:dur, easing:'linear', fill:'forwards' });
+  P.anim.onfinish = done;
+  const tick = () => { followTo(feed, 70); P.raf = requestAnimationFrame(tick); };
+  P.raf = requestAnimationFrame(tick);
+  toast('영수증을 출력하고 있어요. 누르면 바로 다 나와요.');
+}
+function printBook(){
+  const book = $('#board'); if (!book) return;
+  const rows = [...book.querySelectorAll('tr.tx')], pens = [...book.querySelectorAll('.pen')], st = book.querySelector('.stamp-paid'), memo = book.querySelector('.memo');
+  const all = () => {
+    book.querySelectorAll('.cover,.page,tr.tx,.pen,.stamp-paid,.memo').forEach(x => x.classList.add('on'));
+    book.classList.remove('printing'); document.body.classList.remove('is-printing');
+  };
+  if (calm()){ all(); return; }
+  P.follow = true;
+  P.finish = () => { stopPrint(); all(); };
+  document.body.classList.add('is-printing');
+  book.classList.add('printing');
+  let t = 0;
+  later(t, () => book.querySelector('.cover').classList.add('on')); t += 900;
+  rows.forEach((r, i) => {
+    later(t, () => { r.closest('.page').classList.add('on'); r.classList.add('on'); followTo(r, 120); });
+    t += r.classList.contains('carry') ? 520 : 300;
+  });
+  t += 1100;
+  pens.forEach(pn => { later(t, () => { pn.classList.add('on'); followTo(pn, 140); }); t += 2000; });
+  if (st) later(t + 200, () => { st.classList.add('on'); followTo(st, 60); }); t += 800;
+  if (memo) later(t + 300, () => { memo.classList.add('on'); });
+  later(t + 600, () => { stopPrint(); all(); });
+  toast('통장을 정리하고 있어요. 누르면 바로 다 찍혀요.');
+}
+document.addEventListener('click', e => {
+  if (!P.finish) return;
+  if (e.target.closest('.tools,.flap')) return;
+  if (e.target.closest('#board')){ const f = P.finish; f(); }
+});
+
+
 
 /* ================= 이미지로 저장 ================= */
 let h2cP = null;
@@ -777,16 +947,18 @@ function loadH2C(){
 }
 async function capture(el, name){
   if (!el) return;
+  if (P.finish) P.finish();
   toast('그림으로 만드는 중이에요…');
   try {
     await loadH2C();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     document.body.classList.add('capturing');
+    const z = el.style.zoom; el.style.zoom = '';
     const canvas = await window.html2canvas(el, { backgroundColor:'#ebe6dc', scale:2, useCORS:true, logging:false, windowWidth:Math.max(document.documentElement.clientWidth, el.scrollWidth + 40), onclone: dd => dd.body.classList.add('capturing') });
-    document.body.classList.remove('capturing');
+    document.body.classList.remove('capturing'); el.style.zoom = z;
     showImage(canvas.toDataURL('image/png'), name);
   } catch (e){
-    document.body.classList.remove('capturing');
+    document.body.classList.remove('capturing'); fitBook();
     toast('그림으로 저장하지 못했어요. 화면 캡처를 이용해 주세요.');
   }
 }
@@ -802,14 +974,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#imgvi
 
 /* ================= 길잡이 ================= */
 function route(){
-  const h = location.hash || '#menu';
+  stopPrint();
+  const h = location.hash || '#counter';
   $('#imgview').hidden = true;
   const m = h.match(/^#slip-(\w+)$/);
-  const tab = m ? 'shelf' : h.startsWith('#new') ? 'new' : h === '#shelf' ? 'shelf' : 'home';
+  const tab = m || h === '#shelf' ? 'shelf' : h === '#memory' ? 'memory' : 'counter';
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (m) renderSlip(m[1]);
-  else if (tab === 'new'){ const k = h.match(/^#new-([a-z]+-[a-z]+)$/); renderNew(k && kindInfo(k[1]) ? k[1] : null); }
-  else if (tab === 'shelf') renderShelf(); else renderHome();
+  if (m){ const pr = printNext === m[1]; printNext = null; renderSlip(m[1], pr); }
+  else if (tab === 'memory') renderMemory();
+  else if (tab === 'shelf') renderShelf();
+  else { const k = h.match(/^#(?:new|counter)-([a-z]+-[a-z]+)$/); renderCounter(k && kindInfo(k[1]) ? k[1] : null); }
   window.scrollTo(0, 0);
 }
 
@@ -883,6 +1057,8 @@ const SAMPLE_BK = `[통장]
 도현은 통장 정리기에서 막 뽑아 온 것처럼 통장을 두 손으로 내밀었다. 봄이 펼쳐 보기 전에 "잔액 보지 말고 마지막 장부터"라고 말해 놓고, 말해 버린 걸 후회하는 얼굴이 됐다.`;
 
 if (typeof window !== 'undefined' && window.__YE_TEST__) window.__YE__ = { parseReceipt, parseBook, oocFor, meOOC, KINDS, SAMPLE_RC, SAMPLE_BK };
+const tickClock = () => { const c = $('#clock'); if (c){ const d = new Date(); c.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); } };
+tickClock(); setInterval(tickClock, 20000);
 addEventListener('hashchange', route);
 route();
 })();
