@@ -850,6 +850,18 @@ function renderBook(rec, print){
       const want = y == null ? top - 6 : Math.max(top - 6, y + 4);
       pen.style.top = want + 'px'; y = want + pen.offsetHeight;
     });
+    if (y != null){
+      const tbody = lastPage.querySelector('tbody'), pr = () => lastPage.getBoundingClientRect().top;
+      const st = lastPage.querySelector('.stamp-paid'), need = y + 16 + (st ? st.offsetHeight + 24 : 0);
+      let guard = 0;
+      while (guard++ < 40){
+        const rows = tbody.querySelectorAll('tr'), lastRow = rows[rows.length - 1];
+        if (lastRow.getBoundingClientRect().bottom - pr() >= need) break;
+        const tr = document.createElement('tr'); tr.className = 'blank';
+        tr.innerHTML = '<td class="no">' + (rows.length + 1) + '</td>' + '<td></td>'.repeat(lastRow.children.length - 1);
+        tbody.appendChild(tr);
+      }
+    }
   }
   fitBook();
   $('#shot').onclick = () => capture($('#board'), (d.head['은행명'] || '통장') + ' 통장');
